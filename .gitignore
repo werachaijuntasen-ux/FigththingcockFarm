@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js build outputs
+.next/
+frontend/.next/
+out/
+frontend/out/
+build/
+frontend/build/
+
+# Backend compiled binaries and logs
+backend/main.exe
+backend/*.exe
+backend/stdout.log
+backend/stderr.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environments
+.env*
+frontend/.env*
