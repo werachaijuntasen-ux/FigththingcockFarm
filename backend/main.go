@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"harvestfarm-backend/controllers"
 	"harvestfarm-backend/database"
@@ -12,8 +13,11 @@ import (
 )
 
 func main() {
-	// DSN for local Docker Postgres database
-	dsn := "host=localhost user=postgres password=postgres dbname=havestfarm port=5432 sslmode=disable TimeZone=Asia/Bangkok"
+	// DSN from environment variable, fallback to local dev postgres
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		dsn = "host=localhost user=postgres password=postgres dbname=havestfarm port=5432 sslmode=disable TimeZone=Asia/Bangkok"
+	}
 
 	// Initialize Database
 	db, err := database.InitDB(dsn)
@@ -23,19 +27,26 @@ func main() {
 	sqlDB, _ := db.DB()
 	defer sqlDB.Close()
 
-	// Initialize Fiber app
+	// Initialize Fiber app (trust proxy headers for c.BaseURL() in production)
 	app := fiber.New(fiber.Config{
-		AppName: "HavestFarm API v1",
+		AppName:     "HavestFarm API v1",
+		ProxyHeader: "X-Forwarded-For",
 	})
 
 	// Static route to serve uploaded files
 	app.Static("/uploads", "./uploads")
 
-	// Middelwares
+	// Middlewares
 	app.Use(logger.New())
 	app.Use(recover.New())
+
+	corsOrigins := os.Getenv("CORS_ALLOWED_ORIGINS")
+	if corsOrigins == "" {
+		corsOrigins = "http://localhost:3000, http://127.0.0.1:3000"
+	}
+
 	app.Use(cors.New(cors.Config{
-		AllowOrigins: "http://localhost:3000, http://127.0.0.1:3000",
+		AllowOrigins: corsOrigins,
 		AllowHeaders: "Origin, Content-Type, Accept, Authorization",
 		AllowMethods: "GET, POST, PUT, DELETE, OPTIONS",
 	}))

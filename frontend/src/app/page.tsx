@@ -167,7 +167,7 @@ export default function Home() {
       </section>
 
       {/* Litters Preview */}
-      <section className="container" style={styles.section} style={{ marginBottom: "5rem" }}>
+      <section className="container" style={{ ...styles.section, marginBottom: "5rem" }}>
         <div style={styles.sectionHeader}>
           <h2 style={styles.sectionTitle}><Layers style={styles.sectionIcon} /> คอกลูกไก่ล่าสุด</h2>
           <Link href="/litters" style={styles.viewAll}>ดูทั้งหมด</Link>
@@ -342,7 +342,7 @@ const styles = {
     fontSize: "0.95rem",
     display: "-webkit-box",
     WebkitLineClamp: 3,
-    WebkitBoxOrient: "vertical",
+    WebkitBoxOrient: "vertical" as const,
     overflow: "hidden",
   },
   breederCard: {
@@ -389,7 +389,7 @@ const styles = {
     fontSize: "0.85rem",
     display: "-webkit-box",
     WebkitLineClamp: 2,
-    WebkitBoxOrient: "vertical",
+    WebkitBoxOrient: "vertical" as const,
     overflow: "hidden",
     height: "2.7em",
   },

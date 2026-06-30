@@ -185,27 +185,27 @@ export default function LittersList() {
                 </div>
                 <div style={styles.detailFields}>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>ชื่อคอก / แบตช์:</span>
+                    <span style={styles.modalDetailLabel}>ชื่อคอก / แบตช์:</span>
                     <strong style={{ color: "#fff", fontSize: "1.1rem" }}>{selectedLitter.batchName}</strong>
                   </div>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>พ่อพันธุ์:</span>
+                    <span style={styles.modalDetailLabel}>พ่อพันธุ์:</span>
                     <span style={{ color: "#e5e7eb" }}>{selectedLitter.fatherName || "-"}</span>
                   </div>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>แม่พันธุ์:</span>
+                    <span style={styles.modalDetailLabel}>แม่พันธุ์:</span>
                     <span style={{ color: "#e5e7eb" }}>{selectedLitter.motherName || "-"}</span>
                   </div>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>วันที่ฟัก/เกิด:</span>
+                    <span style={styles.modalDetailLabel}>วันที่ฟัก/เกิด:</span>
                     <span style={{ color: "#e5e7eb" }}>{selectedLitter.birthDate || "-"}</span>
                   </div>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>จำนวนลูกไก่:</span>
+                    <span style={styles.modalDetailLabel}>จำนวนลูกไก่:</span>
                     <span style={{ color: "#f59e0b", fontWeight: 700 }}>{selectedLitter.quantity} ตัว</span>
                   </div>
                   <div style={styles.detailField}>
-                    <span style={styles.detailLabel}>สถานะคอก:</span>
+                    <span style={styles.modalDetailLabel}>สถานะคอก:</span>
                     <span className="badge badge-warning" style={{ fontSize: "0.75rem" }}>{selectedLitter.status}</span>
                   </div>
 
@@ -546,7 +546,7 @@ const styles = {
     borderBottom: "1px solid rgba(255, 255, 255, 0.03)",
     paddingBottom: "0.5rem",
   },
-  detailLabel: {
+  modalDetailLabel: {
     fontSize: "0.9rem",
     color: "#9ca3af",
     minWidth: "100px",

@@ -89,7 +89,7 @@ export default function BreedersList() {
       if (filterType === "all") {
         setFilteredBreeders(updatedList);
       } else {
-        setFilteredBreeders(updatedList.filter((b) => b.type === filterType));
+        setFilteredBreeders(updatedList.filter((b: any) => b.type === filterType));
       }
       setSelectedBreeder({ ...selectedBreeder, ...payload });
       setEditMode(false);
@@ -105,7 +105,7 @@ export default function BreedersList() {
     if (type === "all") {
       setFilteredBreeders(breeders);
     } else {
-      setFilteredBreeders(breeders.filter((b) => b.type === type));
+      setFilteredBreeders(breeders.filter((b: any) => b.type === type));
     }
   };
 

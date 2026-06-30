@@ -55,8 +55,12 @@ func InitDB(dsn string) (*gorm.DB, error) {
 
 	log.Println("Database migration completed.")
 
-	// Seed database from CSV files if empty
-	SeedFromCSVs("C:\\Users\\Windows 11\\.gemini\\antigravity\\brain\\be19397d-55ec-48fc-85e4-7d2f0e51a0bd\\scratch\\csv")
+	// Seed database from CSV files if empty (supports environment configuration)
+	csvDir := os.Getenv("CSV_SEED_DIR")
+	if csvDir == "" {
+		csvDir = "C:\\Users\\Windows 11\\.gemini\\antigravity\\brain\\be19397d-55ec-48fc-85e4-7d2f0e51a0bd\\scratch\\csv"
+	}
+	SeedFromCSVs(csvDir)
 
 	return DB, nil
 }

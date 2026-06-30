@@ -270,7 +270,12 @@ const styles = {
     justifyContent: "flex-end",
     position: "relative" as const,
     cursor: "pointer",
-  },
+    // Add CSS hover style for bar tooltip
+    "&:hover .barTooltip": {
+      opacity: 1,
+      transform: "translateY(0)",
+    }
+  } as any,
   chartBar: {
     width: "24px",
     background: "linear-gradient(to top, #d97706 0%, #f59e0b 100%)",
@@ -293,13 +298,6 @@ const styles = {
     transition: "opacity 0.2s, transform 0.2s",
     pointerEvents: "none" as const,
   },
-  chartBarCol: {
-    // Add CSS hover style for bar tooltip
-    "&:hover .barTooltip": {
-      opacity: 1,
-      transform: "translateY(0)",
-    }
-  } as any, // TypeScript bypass
   chartBarLabel: {
     fontSize: "0.75rem",
     color: "#6b7280",

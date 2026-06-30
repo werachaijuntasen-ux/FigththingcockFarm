@@ -1,4 +1,20 @@
-const API_URL = "http://localhost:8080/api";
+const getApiUrl = () => {
+  if (typeof window !== "undefined") {
+    // Client-side execution
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+      // In local dev, next runs on 3000 and go runs on 8080
+      if (window.location.port === "3000") {
+        return "http://localhost:8080/api";
+      }
+    }
+    // In production, we proxy /api to the backend via Nginx
+    return `${window.location.origin}/api`;
+  }
+  // Server-side execution (SSR, Prerendering)
+  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+};
+
+const API_URL = getApiUrl();
 
 // Get token from localstorage safely in Next.js CSR
 const getAuthToken = () => {
